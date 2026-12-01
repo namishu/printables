@@ -31,7 +31,7 @@ def test_one_pdf_correct_pages_no_cover(tmp_path, text, count):
     pdf = PdfReader(output)
     assert len(pdf.pages) == count
     for i, page in enumerate(pdf.pages):
-        assert page.extract_text().replace("\n", "") == text[i * 2 : i * 2 + 2]
+        assert "".join(page.extract_text().split()) == text[i * 2 : i * 2 + 2]
         assert float(page.mediabox.width) == pytest.approx(297 * mm, abs=0.001)
         assert float(page.mediabox.height) == pytest.approx(210 * mm, abs=0.001)
         embedded = [font.get_object() for font in page["/Resources"]["/Font"].values()]

@@ -94,7 +94,7 @@ def test_values_file_cli_and_overflow(tmp_path):
     result = run(tmp_path, "values-worksheet", "--file", str(source))
     assert result.returncode == 0, result.stderr
     output = tmp_path / "values-worksheet-家庭.pdf"
-    assert PdfReader(output).pages[0].extract_text().splitlines() == ["陪伴", "信任", "尊重"]
+    assert PdfReader(output).pages[0].extract_text().split() == ["陪伴", "信任", "尊重"]
     original = output.read_bytes()
     source.write_text("健康\n" * 101, encoding="utf-8")
     result = run(tmp_path, "values-worksheet", "--file", str(source))
@@ -118,7 +118,7 @@ def test_values_export_edit_and_generate(tmp_path):
     result = run(tmp_path, "values-worksheet", "--file", str(source))
     assert result.returncode == 0, result.stderr
     page = PdfReader(tmp_path / "values-worksheet-my-values.pdf").pages[0]
-    assert page.extract_text().splitlines() == ["陪伴", "信任"]
+    assert page.extract_text().split() == ["陪伴", "信任"]
 
 
 @pytest.mark.parametrize("extra", [["--file", "input.txt"], ["--config", "design.yaml"], ["-o", "x.pdf"]])

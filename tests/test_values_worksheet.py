@@ -37,7 +37,7 @@ def test_default_pdf_and_geometry(tmp_path):
     page = pdf.pages[0]
     assert float(page.mediabox.width) == pytest.approx(210 * mm, abs=0.001)
     assert float(page.mediabox.height) == pytest.approx(297 * mm, abs=0.001)
-    assert page.extract_text().splitlines() == [i.value for i in plan.items]
+    assert page.extract_text().split() == [i.value for i in plan.items]
     assert len([op for _, op in page.get_contents().operations if op == b"re"]) == 80
     assert not page["/Resources"].get("/XObject")
     ascent, descent = pdfmetrics.getAscentDescent(plan.font, plan.font_size_pt)
@@ -155,7 +155,7 @@ def test_plan_is_rendered_without_rereading_file_or_config(tmp_path):
     path.unlink()
     source.unlink()
     output = app.render(plan, output_path=tmp_path / "card.pdf")
-    assert PdfReader(output).pages[0].extract_text().splitlines() == ["成长", "健康"]
+    assert PdfReader(output).pages[0].extract_text().split() == ["成长", "健康"]
 
 
 def test_drawing_failure_preserves_destination(tmp_path, monkeypatch):

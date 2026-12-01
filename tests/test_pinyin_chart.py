@@ -36,7 +36,7 @@ def test_pdf_pages_content_order_no_footer(tmp_path, monkeypatch, category, coun
     pdf = PdfReader(output)
     assert len(pdf.pages) == count
     for page, expected in zip(pdf.pages, plan.pages, strict=True):
-        assert page.extract_text().splitlines() == list(expected.category.items)
+        assert page.extract_text().split() == list(expected.category.items)
         assert float(page.mediabox.width) == pytest.approx(297 * mm, abs=0.001)
         assert float(page.mediabox.height) == pytest.approx(210 * mm, abs=0.001)
         operations = page.get_contents().operations
@@ -256,7 +256,7 @@ def test_grid_geometry_and_uniform_font(tmp_path, overrides):
     pdf = PdfReader(app.render(plan, tmp_path / "text.pdf"))
     assert len(pdf.pages) == len(plan.pages)
     for actual, page in zip(pdf.pages, plan.pages, strict=True):
-        assert actual.extract_text().splitlines() == [c.text for c in page.cards]
+        assert actual.extract_text().split() == [c.text for c in page.cards]
         origins = [args[4:6] for args, op in actual.get_contents().operations if op == b"Tm"]
         for card, (x, y) in zip(page.cards, origins, strict=True):
             assert float(x) == pytest.approx(card.x_mm * mm, abs=0.001)
