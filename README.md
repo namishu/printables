@@ -3,9 +3,11 @@
 <p align="center">面向亲子与教育的可打印卡片和书写模板。</p>
 
 <p align="center">
+  <a href="https://namishu.com"><img src="https://img.shields.io/badge/Namishu-Printables-000000?style=flat" alt="Namishu 可打印材料"></a>
+  <a href="https://github.com/namishu/printables/releases/latest"><img src="https://img.shields.io/github/v/release/namishu/printables?label=Version&amp;color=E05D44&amp;style=flat" alt="最新正式版本"></a>
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&amp;logo=python&amp;logoColor=white" alt="Python 3.10+">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22A06B?style=flat" alt="代码许可证：MIT"></a>
   <img src="https://img.shields.io/badge/PDF-A4-E05D44?style=flat" alt="PDF：A4">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22A06B?style=flat" alt="代码许可证：MIT"></a>
 </p>
 
 <p align="center">
